@@ -478,7 +478,7 @@ getComputedStyle(document.querySelector('[data-dsh-wallpaper-glass]')).backdropF
 
 ## 六、视频壁纸（已实现并验证）
 
-> 状态（2026-12-02）：代码完成，隔离 `wallpaper-test` web profile 的真实文件选择框、上传、播放、切换、移除全部跑通；桌面 profile 的 patch 里已经出现 `mediaKind: video` 和桌面端自己上传的视频文件（写入时间晚于代码完成时间），桌面端的上传/落盘/设置写入链路已经走通。若桌面窗口里没有立刻看到，完全退出（含托盘）再启动一次即可。
+> 状态（2026-12-02）：代码完成，隔离 `wallpaper-test` web profile 的真实文件选择框、上传、播放、切换、移除全部跑通；桌面 profile 在验证时曾出现 `mediaKind: video` 和桌面端自己上传的视频文件（写入时间晚于代码完成时间），桌面端的上传/落盘/设置写入链路已经走通。若桌面窗口里没有立刻看到，完全退出（含托盘）再启动一次即可。
 >
 > 代码位置：Host `lib/index.js`；Client `lib/client.js`。仓库自带 `test/test-media.mjs`；真实文件选择框回归用的 CDP 脚本属于本机一次性调试，未随仓库上传。
 
@@ -549,7 +549,7 @@ Host 侧：
 
 桌面端证据：
 
-- ✅ 桌面 profile 的 `cordis.patch.yml` 里已经出现 `mediaKind: video` + 一个由桌面端选择的 `videoId`
+- ✅ 桌面 profile 的 `cordis.patch.yml` 在验证时曾出现 `mediaKind: video` + 一个由桌面端选择的 `videoId`
 - ✅ 对应文件在 `media/` 中存在，约 1.0MB，写入时间晚于代码完成时间；用测试服务以 `Range` 流读取，可解析出 1280×720、3.92 秒、`readyState=4`、无 `error`
 - ✅ 该文件不是隔离测试生成的副本（测试副本都是 1,054,224 字节），说明桌面端已经实际走完「选视频 → 上传落盘 → 写设置」链路；需要时完全退出重启即可让窗口重新加载
 

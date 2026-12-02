@@ -1,8 +1,8 @@
 {
   "name": "dsh-wallpaper",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
-  "description": "DeepSeek Harness Web GUI 壁纸插件：设置→通用 里选图、调不透明度/磨砂/模糊，界面面板半透明磨砂透出壁纸。",
+  "description": "DeepSeek Harness Web GUI 壁纸插件：设置里选图/选视频，调节不透明度、磨砂、模糊，面板半透明透出壁纸。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
