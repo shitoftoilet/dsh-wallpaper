@@ -1,0 +1,11 @@
+# runtime data (wallpaper videos are copied here by the Host)
+media/
+
+# local dependency links / installed packages
+node_modules/
+
+# test and OS junk
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
